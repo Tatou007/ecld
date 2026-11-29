@@ -253,6 +253,14 @@ a:focus-visible, button:focus-visible {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+
+/* Keep utility-based pages on the same ECLA palette */
+[class~="bg-blue-600"] { background-color: var(--ecla-green) !important; }
+[class~="bg-blue-700"], [class~="hover:bg-blue-700"]:hover { background-color: var(--ecla-green-dark) !important; }
+[class~="text-blue-600"] { color: var(--ecla-green) !important; }
+[class~="border-blue-600"] { border-color: var(--ecla-green) !important; }
+[class~="hover:text-blue-600"]:hover { color: var(--ecla-green) !important; }
+
 </style>
   </head>
   <body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
