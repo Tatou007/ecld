@@ -203,7 +203,7 @@ header nav a:hover, header nav a:focus-visible {
   color: var(--ecla-green-dark) !important;
   background: #e9f0eb !important;
 }
-.hero, body > section:first-of-type {
+.hero, section[class~="bg-gradient-to-r"] {
   position: relative;
   overflow: hidden;
   color: #fff !important;
@@ -212,7 +212,7 @@ header nav a:hover, header nav a:focus-visible {
   padding: clamp(64px, 9vw, 116px) 24px !important;
   border-radius: 0 0 28px 28px;
 }
-.hero h1, .hero h2, body > section:first-of-type h1, body > section:first-of-type h2 {
+.hero h1, .hero h2, section[class~="bg-gradient-to-r"] h1, section[class~="bg-gradient-to-r"] h2 {
   max-width: 920px;
   margin: 0 auto 16px !important;
   color: #fff !important;
@@ -221,7 +221,7 @@ header nav a:hover, header nav a:focus-visible {
   letter-spacing: -.055em;
   line-height: 1.04 !important;
 }
-.hero p, body > section:first-of-type p {
+.hero p, section[class~="bg-gradient-to-r"] p {
   max-width: 760px;
   margin: 10px auto !important;
   color: #e6efea !important;
@@ -331,7 +331,7 @@ a:focus-visible, button:focus-visible {
   header { justify-content: center !important; }
   header nav { width: 100%; }
   header nav a { padding: 7px 9px; font-size: .86rem; }
-  .hero, body > section:first-of-type { border-radius: 0 0 20px 20px; }
+  .hero, section[class~="bg-gradient-to-r"] { border-radius: 0 0 20px 20px; }
   .cards, .resources, .stories { grid-template-columns: 1fr !important; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -356,11 +356,11 @@ a:focus-visible, button:focus-visible {
   from { background-position: 0% 50%; transform: translate3d(0, 0, 0); }
   to { background-position: 100% 50%; transform: translate3d(-10px, 8px, 0); }
 }
-.hero, body > section:first-of-type {
+.hero, section[class~="bg-gradient-to-r"] {
   background-size: 160% 160% !important;
   animation: ecla-glow-drift 18s ease-in-out infinite alternate;
 }
-.hero::after, body > section:first-of-type::after {
+.hero::after, section[class~="bg-gradient-to-r"]::after {
   content: "";
   position: absolute;
   width: clamp(180px, 30vw, 360px);
@@ -372,10 +372,10 @@ a:focus-visible, button:focus-visible {
   filter: blur(2px);
   pointer-events: none;
 }
-.hero h1, .hero h2, body > section:first-of-type h1, body > section:first-of-type h2 {
+.hero h1, .hero h2, section[class~="bg-gradient-to-r"] h1, section[class~="bg-gradient-to-r"] h2 {
   animation: ecla-reveal .7s cubic-bezier(.2,.7,.2,1) both;
 }
-.hero p, .hero .slogan, body > section:first-of-type p {
+.hero p, .hero .slogan, section[class~="bg-gradient-to-r"] p {
   animation: ecla-reveal .75s .12s cubic-bezier(.2,.7,.2,1) both;
 }
 .card, .story, .project-card, main article, .social-card {
@@ -405,9 +405,9 @@ header nav a:hover::after, header nav a:focus-visible::after { transform: scaleX
   box-shadow: 0 10px 22px rgba(36, 88, 75, .2);
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero, body > section:first-of-type, .hero::after, body > section:first-of-type::after,
-  .hero h1, .hero h2, .hero p, .hero .slogan, body > section:first-of-type h1,
-  body > section:first-of-type h2, body > section:first-of-type p,
+  .hero, section[class~="bg-gradient-to-r"], .hero::after, section[class~="bg-gradient-to-r"]::after,
+  .hero h1, .hero h2, .hero p, .hero .slogan, section[class~="bg-gradient-to-r"] h1,
+  section[class~="bg-gradient-to-r"] h2, section[class~="bg-gradient-to-r"] p,
   .card, .story, .project-card, main article, .social-card {
     animation: none !important;
     transform: none !important;
