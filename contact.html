@@ -385,13 +385,82 @@ a:focus-visible, button:focus-visible {
 [class~="border-blue-600"] { border-color: var(--ecla-green) !important; }
 [class~="hover:text-blue-600"]:hover { color: var(--ecla-green) !important; }
 
+
+/* Subtle ECLA motion */
+@keyframes ecla-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ecla-glow-drift {
+  from { background-position: 0% 50%; transform: translate3d(0, 0, 0); }
+  to { background-position: 100% 50%; transform: translate3d(-10px, 8px, 0); }
+}
+.hero, body > section:first-of-type {
+  background-size: 160% 160% !important;
+  animation: ecla-glow-drift 18s ease-in-out infinite alternate;
+}
+.hero::after, body > section:first-of-type::after {
+  content: "";
+  position: absolute;
+  width: clamp(180px, 30vw, 360px);
+  aspect-ratio: 1;
+  top: -30%;
+  right: -8%;
+  border-radius: 50%;
+  background: rgba(231, 240, 234, .075);
+  filter: blur(2px);
+  pointer-events: none;
+}
+.hero h1, .hero h2, body > section:first-of-type h1, body > section:first-of-type h2 {
+  animation: ecla-reveal .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero p, .hero .slogan, body > section:first-of-type p {
+  animation: ecla-reveal .75s .12s cubic-bezier(.2,.7,.2,1) both;
+}
+.card, .story, .project-card, main article, .social-card {
+  animation: ecla-reveal .55s cubic-bezier(.2,.7,.2,1) both;
+}
+.cards > :nth-child(2), .resources > :nth-child(2), .stories > :nth-child(2),
+main article:nth-of-type(2) { animation-delay: .08s; }
+.cards > :nth-child(3), .resources > :nth-child(3), .stories > :nth-child(3),
+main article:nth-of-type(3) { animation-delay: .16s; }
+.cards > :nth-child(4), .resources > :nth-child(4), .stories > :nth-child(4),
+main article:nth-of-type(4) { animation-delay: .24s; }
+header nav a { position: relative; }
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 1px;
+  background: var(--ecla-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+header nav a:hover::after, header nav a:focus-visible::after { transform: scaleX(1); }
+.button:hover, .btn:hover, button:not(#menu-btn):hover, .social-link:hover {
+  box-shadow: 0 10px 22px rgba(36, 88, 75, .2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero, body > section:first-of-type, .hero::after, body > section:first-of-type::after,
+  .hero h1, .hero h2, .hero p, .hero .slogan, body > section:first-of-type h1,
+  body > section:first-of-type h2, body > section:first-of-type p,
+  .card, .story, .project-card, main article, .social-card {
+    animation: none !important;
+    transform: none !important;
+  }
+  header nav a::after { transition: none !important; }
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">ECLA<span>Ensemble contre la drogue</span></div>
+    <div class="logo">ECLA<span>Ensemble contre l'addiction</span></div>
 
     <nav>
         <a href="index.html">Accueil</a>
@@ -501,7 +570,7 @@ a:focus-visible, button:focus-visible {
 </main>
 
 <footer>
-    <p><strong>ECLA</strong> — Ensemble contre la drogue</p>
+    <p><strong>ECLA</strong> — Ensemble contre l'addiction</p>
     <p>Prévenir • Informer • Accompagner</p>
     <p>© 2026 ECLA</p>
 </footer>
