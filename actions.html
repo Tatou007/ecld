@@ -396,6 +396,33 @@ header nav a:hover::after, header nav a:focus-visible::after { transform: scaleX
   header nav a::after { transition: none !important; }
 }
 
+
+/* Mouse-driven feedback across the site */
+a { transition: color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+main article img, .project-card img, .social-mark {
+  transition: transform .32s cubic-bezier(.2,.7,.2,1), filter .32s ease, background-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  a:not(.button):not(.btn):not(.social-link):hover {
+    color: var(--ecla-green-dark) !important;
+    text-decoration-color: var(--ecla-coral);
+  }
+  .card:hover, .story:hover, .project-card:hover, main article:hover, .social-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px rgba(25,48,43,.14) !important;
+  }
+  main article:hover img, .project-card:hover img { transform: scale(1.035); }
+  .social-card:hover .social-mark { transform: rotate(-4deg) scale(1.06); filter: saturate(1.12); }
+  button:not(#menu-btn):hover { cursor: pointer; }
+}
+.button:active, .btn:active, .social-link:active,
+button:not(#menu-btn):active { transform: translateY(1px) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  a, button, main article img, .project-card img, .social-mark {
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 
