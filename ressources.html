@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ressources - ECLD</title>
+    <title>Ressources - ECLA</title>
 
     <style>
         * {
@@ -196,13 +196,208 @@
                 padding: 24px;
             }
         }
-    </style>
+    
+/* ECLA site refresh */
+:root {
+  color-scheme: light;
+  --ecla-ink: #19302b;
+  --ecla-muted: #63736c;
+  --ecla-green: #24584b;
+  --ecla-green-dark: #153c34;
+  --ecla-coral: #cf7053;
+  --ecla-paper: #f5f6f2;
+  --ecla-line: #e1e7e1;
+  --ecla-shadow: 0 16px 40px rgba(25, 48, 43, .08);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ecla-ink) !important;
+  background: var(--ecla-paper) !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  color: var(--ecla-ink) !important;
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid var(--ecla-line);
+  box-shadow: 0 4px 18px rgba(25,48,43,.035) !important;
+  padding: 16px clamp(20px, 5vw, 72px) !important;
+  gap: 18px;
+}
+header h1, header .logo {
+  color: var(--ecla-ink) !important;
+  font-size: 1.15rem !important;
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+header .logo span { color: var(--ecla-green) !important; }
+header nav {
+  margin-top: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px !important;
+}
+header nav a {
+  color: #40544d !important;
+  margin: 0 !important;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: .91rem;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background .18s ease, color .18s ease;
+}
+header nav a:hover, header nav a:focus-visible {
+  color: var(--ecla-green-dark) !important;
+  background: #e9f0eb !important;
+}
+.hero, body > section:first-of-type {
+  position: relative;
+  overflow: hidden;
+  color: #fff !important;
+  background: linear-gradient(125deg, #173e36 0%, #24584b 58%, #36705d 100%) !important;
+  text-align: center;
+  padding: clamp(64px, 9vw, 116px) 24px !important;
+  border-radius: 0 0 28px 28px;
+}
+.hero h1, .hero h2, body > section:first-of-type h1, body > section:first-of-type h2 {
+  max-width: 920px;
+  margin: 0 auto 16px !important;
+  color: #fff !important;
+  font-size: clamp(2.45rem, 6.8vw, 5.1rem) !important;
+  font-weight: 760 !important;
+  letter-spacing: -.055em;
+  line-height: 1.04 !important;
+}
+.hero p, body > section:first-of-type p {
+  max-width: 760px;
+  margin: 10px auto !important;
+  color: #e6efea !important;
+  font-size: clamp(1rem, 1.7vw, 1.2rem) !important;
+  line-height: 1.75;
+}
+.slogan, .quote, .campaign strong { color: #f1b58f !important; }
+.slogan { font-size: clamp(1.15rem, 2vw, 1.45rem) !important; }
+main {
+  width: min(1120px, calc(100% - 40px)) !important;
+  max-width: 1120px !important;
+  margin: clamp(36px, 6vw, 72px) auto !important;
+  padding: 0 !important;
+}
+section { padding: clamp(36px, 5vw, 64px) clamp(20px, 5vw, 72px); }
+section h2, main > h2, .section-title h2 {
+  color: var(--ecla-ink) !important;
+  font-size: clamp(1.75rem, 3vw, 2.35rem) !important;
+  font-weight: 730;
+  letter-spacing: -.04em;
+  line-height: 1.18;
+}
+section p, main p { color: var(--ecla-muted); }
+.about, .message, .callout {
+  background: #fff !important;
+  color: var(--ecla-ink) !important;
+  border: 1px solid var(--ecla-line);
+  border-radius: 20px;
+}
+.campaign { background: var(--ecla-green-dark) !important; color: #fff !important; }
+.campaign h2, .message h2, .callout h2 { color: var(--ecla-ink) !important; }
+.campaign h2 { color: #fff !important; }
+.cards, .resources, .stories {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 18px !important;
+}
+.card, .story, .project-card, main .bg-white {
+  color: var(--ecla-ink) !important;
+  background: #fff !important;
+  border: 1px solid var(--ecla-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ecla-shadow) !important;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card, .story { padding: 26px !important; }
+.card:hover, .story:hover, .project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(25,48,43,.12) !important;
+}
+.card h3, .story h3, .content h3 { color: var(--ecla-ink) !important; }
+.card p, .story p, .content p { color: var(--ecla-muted) !important; }
+.tag, .label {
+  color: var(--ecla-green-dark) !important;
+  background: #eaf1ec !important;
+  border-radius: 999px !important;
+}
+.button, .btn, main a[class*="bg-"], .campaign a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px !important;
+  color: #fff !important;
+  background: var(--ecla-green) !important;
+  border: 1px solid var(--ecla-green) !important;
+  border-radius: 999px !important;
+  font-weight: 650;
+  text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(36,88,75,.16);
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.button:hover, .btn:hover, main a[class*="bg-"]:hover, .campaign a:hover {
+  color: #fff !important;
+  background: var(--ecla-green-dark) !important;
+  transform: translateY(-1px);
+}
+button:not(#menu-btn) {
+  color: var(--ecla-ink);
+  border-color: var(--ecla-line);
+  border-radius: 999px;
+}
+input, textarea, select {
+  border: 1px solid #ced9d2 !important;
+  border-radius: 10px !important;
+  font: inherit;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 3px solid rgba(36,88,75,.18);
+  border-color: var(--ecla-green) !important;
+}
+img { max-width: 100%; }
+.project-card img { object-fit: cover; }
+footer {
+  color: #e6efea !important;
+  background: #153c34 !important;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 28px 20px !important;
+}
+footer h2, footer h3, footer p, footer strong { color: #e6efea !important; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #d78968 !important;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  header { justify-content: center !important; }
+  header nav { width: 100%; }
+  header nav a { padding: 7px 9px; font-size: .86rem; }
+  .hero, body > section:first-of-type { border-radius: 0 0 20px 20px; }
+  .cards, .resources, .stories { grid-template-columns: 1fr !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">ECLD<span>  Ensemble contre la drogue</span></div>
+    <div class="logo">ECLA<span>  Ensemble contre la drogue</span></div>
 
     <nav>
         <a href="index.html">Accueil</a>
@@ -334,9 +529,9 @@
 </main>
 
 <footer>
-    <p><strong>ECLD</strong> — Ensemble contre la drogue</p>
+    <p><strong>ECLA</strong> — Ensemble contre la drogue</p>
     <p>Prévenir • Informer • Accompagner</p>
-    <p>© 2026 ECLD</p>
+    <p>© 2026 ECLA</p>
 </footer>
 
 </body>
